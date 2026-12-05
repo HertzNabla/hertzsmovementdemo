@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-
+# this is a note to test push to main
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 @onready var textbox = $dialogue as RichTextLabel
