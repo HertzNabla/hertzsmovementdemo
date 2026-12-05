@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c2iaiyxru4b7"]
+
+[ext_resource type="Texture2D" uid="uid://q5cnscnd22up" path="res://assets/icon.svg" id="1_3vyb7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_646ux"]
+size = Vector2(133, 132)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1144836036]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=780793292]
+texture = ExtResource("1_3vyb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=108012741]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_646ux")
+
+[node name="dialogue" type="RichTextLabel" parent="." unique_id=2048677353]
+offset_left = -66.0
+offset_top = -107.0
+offset_right = 67.0
+offset_bottom = -67.0

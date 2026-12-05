@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://xpsg48vd0l11"]
+
+[ext_resource type="PackedScene" uid="uid://c2iaiyxru4b7" path="res://scenes/player.tscn" id="1_rus8k"]
+[ext_resource type="Script" uid="uid://b3mpvxpd343en" path="res://scripts/player.gd" id="2_5xbjy"]
+[ext_resource type="PackedScene" uid="uid://bq1gmml4f3st5" path="res://scenes/floordebug.tscn" id="3_4nkto"]
+
+[node name="Level1" type="Node2D" unique_id=1713776040]
+
+[node name="CharacterBody2D" parent="." unique_id=1144836036 instance=ExtResource("1_rus8k")]
+position = Vector2(225, 356)
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("2_5xbjy")
+
+[node name="StaticBody2D" parent="." unique_id=48329078 instance=ExtResource("3_4nkto")]
+position = Vector2(600.99994, 599)
+scale = Vector2(1.87, 0.22)

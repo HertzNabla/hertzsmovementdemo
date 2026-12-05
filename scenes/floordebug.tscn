@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bq1gmml4f3st5"]
+
+[ext_resource type="Texture2D" uid="uid://c5ja6h3vgcpv3" path="res://assets/floortextrussy.png" id="1_cu253"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lxri5"]
+size = Vector2(642, 481)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=48329078]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=791217672]
+position = Vector2(-1, 0.5)
+shape = SubResource("RectangleShape2D_lxri5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2071915385]
+texture = ExtResource("1_cu253")
