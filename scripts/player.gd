@@ -1,29 +1,42 @@
 extends CharacterBody2D
 
-# this is a note to test push to main
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+const SPEED = 500
+const GRAVITY = 10
+const JUMP_VELOCITY = -500
+@export var FATASSWEIGHT = 4
+
 @onready var textbox = $dialogue as RichTextLabel
+
 
 func _ready() -> void:
 	textbox.append_text("Hey! I'm here!")
 	
+	
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-	if not is_on_wall():
-		velocity += get_gravity() * delta
-
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_wall():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
+	var direction = 0
+	var is_crouched = false
+	
+	if Input.is_action_pressed("ui_left") == true: #move left
+		direction = -1
+	elif Input.is_action_pressed("ui_right") == true: #move right
+		direction = 1
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		direction = lerp(direction, 0, 0.5) #gradually slow down the player with no input
+	if Input.is_action_pressed("ui_down") == true: #check that the player is crouching
+		is_crouched = true
+	
+	velocity.x = direction * SPEED #keep moving
+	if is_crouched == true:
+		velocity.x = (direction*SPEED)/2
+	
+	if not is_on_floor():
+		velocity.y += GRAVITY
+		if is_crouched == true:
+			velocity.y += FATASSWEIGHT * GRAVITY #accelerate gravity if the player is crouching
+	if Input.is_action_pressed("ui_accept") == true and is_on_floor(): #long jump
+		velocity.y = JUMP_VELOCITY
+		if Input.is_action_pressed("ui_down"): #short jump
+			velocity.y = JUMP_VELOCITY / 1.05
+	
 
-	move_and_slide()
+	move_and_slide() #physicsprocess function

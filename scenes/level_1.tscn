@@ -7,9 +7,10 @@
 [node name="Level1" type="Node2D" unique_id=1713776040]
 
 [node name="CharacterBody2D" parent="." unique_id=1144836036 instance=ExtResource("1_rus8k")]
-position = Vector2(225, 356)
+position = Vector2(225, 349.98)
 scale = Vector2(0.5, 0.5)
-motion_mode = 1
+slide_on_ceiling = false
+floor_constant_speed = true
 script = ExtResource("2_5xbjy")
 
 [node name="StaticBody2D" parent="." unique_id=48329078 instance=ExtResource("3_4nkto")]
