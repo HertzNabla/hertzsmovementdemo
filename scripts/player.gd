@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = (direction*SPEED)/2
 	
 	if not is_on_floor():
-		velocity.y += GRAVITY
+		velocity.y += GRAVITY 
 		if is_crouched == true:
 			velocity.y += FATASSWEIGHT * GRAVITY #accelerate gravity if the player is crouching
 	if Input.is_action_pressed("ui_accept") == true and is_on_floor(): #long jump

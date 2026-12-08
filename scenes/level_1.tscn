@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://c2iaiyxru4b7" path="res://scenes/player.tscn" id="1_rus8k"]
 [ext_resource type="Script" uid="uid://b3mpvxpd343en" path="res://scripts/player.gd" id="2_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://bq1gmml4f3st5" path="res://scenes/floordebug.tscn" id="3_4nkto"]
+[ext_resource type="PackedScene" uid="uid://banf2axkpabyu" path="res://scenes/basicpath.tscn" id="4_5xbjy"]
+[ext_resource type="PackedScene" uid="uid://loljhc7vi758" path="res://scenes/platform.tscn" id="5_4nkto"]
 
 [node name="Level1" type="Node2D" unique_id=1713776040]
 
@@ -14,5 +16,17 @@ floor_constant_speed = true
 script = ExtResource("2_5xbjy")
 
 [node name="StaticBody2D" parent="." unique_id=48329078 instance=ExtResource("3_4nkto")]
-position = Vector2(600.99994, 599)
+position = Vector2(587.99994, 617)
 scale = Vector2(1.87, 0.22)
+
+[node name="Path2D" parent="." unique_id=1990872175 instance=ExtResource("4_5xbjy")]
+position = Vector2(381, 97)
+
+[node name="platform" parent="." unique_id=986209065 instance=ExtResource("5_4nkto")]
+position = Vector2(225, 216)
+
+[node name="platform2" parent="." unique_id=319709326 instance=ExtResource("5_4nkto")]
+position = Vector2(955, 336)
+
+[node name="platform3" parent="." unique_id=80599930 instance=ExtResource("5_4nkto")]
+position = Vector2(564, 509)

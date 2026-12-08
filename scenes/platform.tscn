@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://loljhc7vi758"]
+
+[ext_resource type="Script" uid="uid://dbsfcp5nl5dha" path="res://scenes/platform.gd" id="1_ba0x2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_47s6q"]
+size = Vector2(128, 16)
+
+[node name="platform" type="AnimatableBody2D" unique_id=986209065]
+rotation = -3.1415925
+script = ExtResource("1_ba0x2")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1127533814]
+rotation = 3.1415925
+polygon = PackedVector2Array(-64.000015, -8, -64.000015, 7.999996, 64.00001, 7.999996, 64.00001, -8)
+uv = PackedVector2Array(-183.99997, -47.999996, -184, -16, 8, -16, 8, -47.999996)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=32040976]
+shape = SubResource("RectangleShape2D_47s6q")

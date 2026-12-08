@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://banf2axkpabyu"]
+
+[sub_resource type="Curve2D" id="Curve2D_47s6q"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 384, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 384, 0, 0, 0, 0, 0, 384, 384, 0, 0, 0, 0, 0, 384)
+}
+point_count = 5
+
+[node name="Path2D" type="Path2D" unique_id=1990872175]
+curve = SubResource("Curve2D_47s6q")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=1105752438]
+position = Vector2(0, 384)
+rotation = 3.1415925
+rotates = false
