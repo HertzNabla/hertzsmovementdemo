@@ -5,12 +5,15 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_646ux"]
 size = Vector2(133, 132)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_47s6q"]
+radius = 13.999996
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1144836036]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=780793292]
 texture = ExtResource("1_3vyb7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=108012741]
+[node name="PlayerHitbox" type="CollisionShape2D" parent="." unique_id=108012741]
 position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_646ux")
 
@@ -19,3 +22,12 @@ offset_left = -66.0
 offset_top = -107.0
 offset_right = 67.0
 offset_bottom = -67.0
+
+[node name="UpperCollisionCheck" type="Area2D" parent="." unique_id=1836635157]
+
+[node name="UpperCollisionCheck" type="CollisionShape2D" parent="UpperCollisionCheck" unique_id=251300889]
+position = Vector2(-5.6843405e-14, -60)
+rotation = -1.5707964
+scale = Vector2(1, 5.3599987)
+shape = SubResource("CapsuleShape2D_47s6q")
+debug_color = Color(0.99483484, 0, 0.22312772, 0.41960785)
