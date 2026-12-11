@@ -14,13 +14,11 @@ const JUMP_VELOCITY = -500
 func _ready() -> void:
 	textbox.append_text("Hey! I'm here!")
 	
-	
 func _physics_process(delta: float) -> void:
 	var direction = 0
 	var is_crouched = false
-	var is_object_above_player = upper_collision_check.get_overlapping_areas()
+	var object_above_player = upper_collision_check.get_overlapping_bodies()
 	var crouched_hitbox_scale_reduction = 0.3
-	var is_hitbox_reduced = false
 	
 	if Input.is_action_pressed("ui_left") == true: #move left
 		direction = -1
@@ -28,16 +26,21 @@ func _physics_process(delta: float) -> void:
 		direction = 1
 	else:
 		direction = lerp(direction, 0, 0.5) #gradually slow down the player with no input
+		
 	if Input.is_action_pressed("ui_down") == true: #check that the player is crouching
 		is_crouched = true
-		if is_hitbox_reduced == false:
-			hitbox.scale.y += crouched_hitbox_scale_reduction
-			is_hitbox_reduced = true
-		if is_hitbox_reduced == true:
-			hitbox.scale.y -= crouched_hitbox_scale_reduction
-			is_hitbox_reduced = false
 		
-	
+	if Input.is_action_just_pressed("ui_down") == true:
+		hitbox.scale.y -= crouched_hitbox_scale_reduction
+		print(hitbox.scale.y)
+		
+	if Input.is_action_just_released("ui_down") == true:
+		 #if object_above_player == true: #if there are ANY bodies overlapping with the player's head, the player will not go back to a "standing" position.
+		# return
+		# else:
+			hitbox.scale.y += crouched_hitbox_scale_reduction
+	print(hitbox.scale.y)
+
 	velocity.x = direction * SPEED #keep moving
 	if is_crouched == true:
 		velocity.x = (direction*SPEED)/2
